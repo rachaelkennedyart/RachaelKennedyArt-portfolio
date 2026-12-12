@@ -1,0 +1,13 @@
+# Site settings used by GitHub Pages. Day-to-day text lives in _data/ and _work/.
+collections:
+  work:
+    output: true
+    permalink: /work/:name/
+defaults:
+  - scope:
+      path: ""
+      type: work
+    values:
+      layout: work
+exclude:
+  - README.md

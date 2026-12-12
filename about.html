@@ -1,0 +1,33 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+{% assign a = site.data.about %}
+<div class="about{% if a.photo and a.photo != '' %} with-photo{% endif %}">
+  <div>
+    <h1>About</h1>
+    <div class="prose">{{ a.bio | markdownify }}</div>
+    {% if a.statement and a.statement != "" %}
+    <h2>Artist statement</h2>
+    <div class="prose">{{ a.statement | markdownify }}</div>
+    {% endif %}
+  </div>
+  {% if a.photo and a.photo != "" %}<img src="{{ a.photo | relative_url }}" alt="{{ site.data.site.name | escape }}">{% endif %}
+</div>
+
+{% if a.cv and a.cv.size > 0 %}
+{% assign sections = "Exhibitions,Education,Awards" | split: "," %}
+{% for section in sections %}
+  {% assign rows = a.cv | where: "type", section %}
+  {% if rows.size > 0 %}
+  <section class="cv">
+    <h2>{{ section }}</h2>
+    <ul>
+      {% assign rows = rows | sort: "year" | reverse %}
+      {% for r in rows %}<li><span>{{ r.year | escape }}</span><div><cite>{{ r.title | escape }}</cite>{% if r.place %}, {{ r.place | escape }}{% endif %}</div></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endfor %}
+{% endif %}

@@ -1,0 +1,113 @@
+# This file builds the editing forms in Pages CMS (app.pagescms.org).
+media:
+  input: images/uploads
+  output: /images/uploads
+  rename: safe
+  maxsize: 3MB
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: work
+    label: Artwork collections
+    type: collection
+    path: _work
+    filename: '{primary}.md'
+    view:
+      primary: title
+      fields: [title, order, published]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Collection name
+        type: string
+        required: true
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+      - name: order
+        label: Position (1 = first)
+        type: number
+        default: 10
+      - name: summary
+        label: One-line summary
+        type: string
+      - name: description
+        label: About this work
+        type: text
+        description: Leave a blank line between paragraphs.
+      - name: cover
+        label: Cover image
+        type: image
+        description: Optional. If empty, the first artwork is used.
+      - name: pieces
+        label: Artworks
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            description: JPG or PNG, about 2000px on the longest side, under 3MB.
+          - name: title
+            label: Title
+            type: string
+          - name: medium
+            label: Medium
+            type: string
+          - name: size
+            label: Size
+            type: string
+          - name: year
+            label: Year
+            type: string
+          - name: alt
+            label: Describe the image
+            type: string
+            description: One sentence for people using screen readers.
+
+  - name: home
+    label: Home page and contact details
+    type: file
+    path: _data/site.yml
+    fields:
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: tagline, label: Tagline under your name, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: hero_image, label: Large home page image, type: image }
+      - { name: hero_alt, label: Describe that image, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: email, label: Public email address, type: string }
+      - { name: instagram, label: Instagram username (without @), type: string }
+
+  - name: about
+    label: About, CV and teaching
+    type: file
+    path: _data/about.yml
+    fields:
+      - { name: photo, label: Photo of you, type: image }
+      - { name: bio, label: Short biography, type: text }
+      - { name: statement, label: Artist statement, type: text }
+      - { name: teaching, label: Teaching philosophy, type: text, description: Leave empty to hide the Teaching page link. }
+      - name: cv
+        label: CV (exhibitions, education, awards)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{year} {title}'
+        fields:
+          - name: type
+            label: Section
+            type: select
+            options:
+              values: [Exhibitions, Education, Awards]
+          - { name: year, label: Year, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: place, label: Venue or institution, type: string }

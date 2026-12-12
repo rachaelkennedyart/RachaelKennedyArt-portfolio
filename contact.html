@@ -1,0 +1,15 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+---
+{% assign s = site.data.site %}
+<header class="page-head">
+  <h1>Contact</h1>
+  <p>For exhibitions, commissions and teaching enquiries.</p>
+  <ul class="contact">
+    {% if s.email and s.email != "" %}<li><span>Email</span><a href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a></li>{% endif %}
+    {% if s.instagram and s.instagram != "" %}<li><span>Instagram</span><a href="https://www.instagram.com/{{ s.instagram | url_encode }}/" rel="noopener">@{{ s.instagram | escape }}</a></li>{% endif %}
+    {% if s.location and s.location != "" %}<li><span>Based in</span>{{ s.location | escape }}</li>{% endif %}
+  </ul>
+</header>

@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<header class="page-head">
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.description and page.description != "" %}<div class="prose">{{ page.description | markdownify }}</div>{% endif %}
+</header>
+
+{% if page.pieces and page.pieces.size > 0 %}
+<div class="wall">
+  {% for p in page.pieces %}{% if p.image and p.image != "" %}
+  <figure>
+    {% assign alt = p.alt | default: p.title | default: page.title %}
+    <a class="zoom" href="{{ p.image | relative_url }}">
+      <img src="{{ p.image | relative_url }}" alt="{{ alt | escape }}" loading="lazy">
+    </a>
+    <figcaption>
+      {% if p.title and p.title != "" %}<cite>{{ p.title | escape }}</cite>{% endif %}
+      {% assign bits = "" %}
+      {% if p.medium and p.medium != "" %}{% assign bits = p.medium %}{% endif %}
+      {% if p.size and p.size != "" %}{% if bits != "" %}{% assign bits = bits | append: ", " %}{% endif %}{% assign bits = bits | append: p.size %}{% endif %}
+      {% if p.year and p.year != "" %}{% if bits != "" %}{% assign bits = bits | append: ", " %}{% endif %}{% assign bits = bits | append: p.year %}{% endif %}
+      {% if bits != "" %}<span>{{ bits | escape }}</span>{% endif %}
+    </figcaption>
+  </figure>
+  {% endif %}{% endfor %}
+</div>
+
+<dialog id="viewer" aria-label="Artwork viewer">
+  <button class="v-close" type="button">Close</button>
+  <button class="v-prev" type="button" aria-label="Previous artwork">&#8249;</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="v-next" type="button" aria-label="Next artwork">&#8250;</button>
+</dialog>
+<script src="{{ '/assets/viewer.js' | relative_url }}" defer></script>
+{% else %}
+<p class="soon">Images coming soon.</p>
+{% endif %}
+
+<p class="back"><a href="{{ '/' | relative_url }}#work">&larr; All work</a></p>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign desc = page.summary | default: site.data.site.intro %}
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.data.site.name | escape }}</title>
+  <meta name="description" content="{{ desc | strip_newlines | escape }}">
+  <meta property="og:title" content="{{ page.title | default: site.data.site.name | escape }}">
+  <meta property="og:description" content="{{ desc | strip_newlines | escape }}">
+  {% assign share = page.cover %}{% if share == nil or share == "" %}{% assign share = site.data.site.hero_image %}{% endif %}
+  {% if share and share != "" %}<meta property="og:image" content="{{ share | absolute_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.data.site.name | escape }}</a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}#work">Work</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      {% if site.data.about.teaching and site.data.about.teaching != "" %}<a href="{{ '/teaching/' | relative_url }}">Teaching</a>{% endif %}
+      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ content }}
+  </main>
+  <footer>
+    <span>&copy; {{ site.time | date: "%Y" }} {{ site.data.site.name | escape }}. All artwork belongs to the artist.</span>
+    {% if site.data.site.instagram and site.data.site.instagram != "" %}<a href="https://www.instagram.com/{{ site.data.site.instagram | url_encode }}/" rel="noopener">Instagram</a>{% endif %}
+  </footer>
+</body>
+</html>

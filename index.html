@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% assign s = site.data.site %}
+<section class="hero{% if s.hero_image == nil or s.hero_image == '' %} no-image{% endif %}">
+  <div>
+    {% if s.tagline and s.tagline != "" %}<p class="tagline">{{ s.tagline | escape }}</p>{% endif %}
+    <h1>{{ s.intro | escape }}</h1>
+  </div>
+  {% if s.hero_image and s.hero_image != "" %}<img src="{{ s.hero_image | relative_url }}" alt="{{ s.hero_alt | escape }}">{% endif %}
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Work</h2>
+  <ul class="grid">
+    {% assign items = site.work | sort: "order" %}
+    {% for w in items %}
+    {% assign cover = w.cover %}
+    {% if cover == nil or cover == "" %}{% assign first = w.pieces | first %}{% assign cover = first.image %}{% endif %}
+    <li>
+      <a href="{{ w.url | relative_url }}">
+        {% if cover and cover != "" %}<img src="{{ cover | relative_url }}" alt="" loading="lazy">{% else %}<span class="empty" aria-hidden="true">{{ w.title | escape }}</span>{% endif %}
+        <strong>{{ w.title | escape }}</strong>
+        {% if w.summary %}<span>{{ w.summary | escape }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
